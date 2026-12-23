@@ -207,4 +207,261 @@
       font-size: 0.82rem;
       color: var(--muted);
     }
-    footer a
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+  <div class="wrap">
+    <header>
+      <div class="logo-wrap">
+        <span class="hat">🎅</span>
+        <img src="IMG-20261219-WA0158.jpg" alt="Logo Vicente Store" onerror="this.style.display='none'" />
+      </div>
+      <div>
+        <h1>Vicente Store</h1>
+        <p class="sub">Recargas rápidas de diamantes Free Fire · Colombia 🇨🇴</p>
+        <span class="badge">Edición Navideña</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Verificar ID de jugador</h2>
+      <div class="row">
+        <input id="playerId" type="text" inputmode="numeric" placeholder="Ej: 1693383920" maxlength="14" />
+        <button id="verifyBtn" type="button">Verificar ID</button>
+      </div>
+      <div id="verifyStatus" class="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Elige tu paquete</h2>
+      <div id="packsGrid" class="packs"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Método de pago y comprobante</h2>
+      <div class="row">
+        <button type="button" class="pay-method active" data-method="Nequi">Nequi</button>
+        <button type="button" class="pay-method secondary" data-method="Llave Breve">Llave Breve</button>
+      </div>
+
+      <div class="pay-box">
+        <div class="pay-line">
+          <span>Titular:</span>
+          <strong>Juan Valera</strong>
+        </div>
+        <div class="pay-line">
+          <span id="payLabel">Número Nequi:</span>
+          <span>
+            <strong id="payNumber" class="mono">3105715623</strong>
+            <button type="button" class="secondary" id="copyBtn" style="padding:5px 10px;margin-left:6px;">Copiar</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <input id="proofInput" type="file" accept="image/*" />
+        <button id="submitOrderBtn" type="button">Enviar comprobante</button>
+      </div>
+      <div id="orderStatus" class="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>Mis pedidos recientes</h2>
+      <div id="ordersList" class="orders"></div>
+    </section>
+
+    <footer>
+      <a href="admin.html">Panel de administración</a>
+    </footer>
+  </div>
+
+  <script>
+    const PAYMENT_INFO = {
+      "Nequi": { label: "Número Nequi:", value: "3105715623" },
+      "Llave Breve": { label: "Llave Breve:", value: "6547793" }
+    };
+
+    const DEFAULT_PACKS = [
+      { id: "p100", diamonds: 100, price: 4500 },
+      { id: "p310", diamonds: 310, price: 13500 },
+      { id: "p520", diamonds: 520, price: 22000 },
+      { id: "p1060", diamonds: 1060, price: 43000 }
+    ];
+
+    let selectedMethod = "Nequi";
+    let verifiedId = null;
+    let selectedPack = null;
+
+    function getPacks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("vicente_packs"));
+        return Array.isArray(saved) && saved.length ? saved : DEFAULT_PACKS;
+      } catch {
+        return DEFAULT_PACKS;
+      }
+    }
+
+    function getOrders() {
+      try {
+        return JSON.parse(localStorage.getItem("vicente_orders")) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrders(list) {
+      localStorage.setItem("vicente_orders", JSON.stringify(list));
+    }
+
+    function fmtCOP(n) {
+      return new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
+    }
+
+    function playVerifyTone() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } catch {}
+    }
+
+    function renderPacks() {
+      const packs = getPacks();
+      if (!selectedPack && packs.length) selectedPack = packs[0];
+      const grid = document.getElementById("packsGrid");
+      grid.innerHTML = "";
+      packs.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pack" + (selectedPack && selectedPack.id === p.id ? " active" : "");
+        btn.innerHTML = `<strong>💎 ${p.diamonds}</strong><span>${fmtCOP(p.price)}</span>`;
+        btn.onclick = () => {
+          selectedPack = p;
+          renderPacks();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderPayment() {
+      const info = PAYMENT_INFO[selectedMethod];
+      document.getElementById("payLabel").textContent = info.label;
+      document.getElementById("payNumber").textContent = info.value;
+      document.querySelectorAll(".pay-method").forEach((btn) => {
+        const active = btn.dataset.method === selectedMethod;
+        btn.classList.toggle("secondary", !active);
+      });
+    }
+
+    function renderOrders() {
+      const list = getOrders();
+      const box = document.getElementById("ordersList");
+      if (!list.length) {
+        box.innerHTML = `<div class="sub">Aún no has enviado comprobantes.</div>`;
+        return;
+      }
+      box.innerHTML = list.slice(0, 8).map((o) => `
+        <div class="order-item">
+          <div>
+            <strong>ID ${o.playerId}</strong> · 💎 ${o.diamonds} (${fmtCOP(o.price)})<br/>
+            <span class="sub">${o.method} · ${o.date}</span>
+          </div>
+          <span class="pill ${o.status === "Aprobado" ? "done" : ""}">${o.status}</span>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("verifyBtn").onclick = () => {
+      const val = document.getElementById("playerId").value.trim();
+      const status = document.getElementById("verifyStatus");
+      if (!/^\d{6,14}$/.test(val)) {
+        verifiedId = null;
+        status.className = "status";
+        status.style.color = "#fca5a5";
+        status.textContent = "Ingresa un ID numérico válido (6 a 14 dígitos).";
+        return;
+      }
+      verifiedId = val;
+      status.className = "status ok";
+      status.textContent = `ID ${val} verificado y listo para recarga.`;
+      playVerifyTone();
+    };
+
+    document.querySelectorAll(".pay-method").forEach((btn) => {
+      btn.onclick = () => {
+        selectedMethod = btn.dataset.method;
+        renderPayment();
+      };
+    });
+
+    document.getElementById("copyBtn").onclick = async () => {
+      const num = PAYMENT_INFO[selectedMethod].value;
+      try { await navigator.clipboard.writeText(num); } catch {}
+      const status = document.getElementById("orderStatus");
+      status.className = "status ok";
+      status.textContent = `Copiado: ${selectedMethod} (${num}).`;
+    };
+
+    document.getElementById("submitOrderBtn").onclick = () => {
+      const status = document.getElementById("orderStatus");
+      const file = document.getElementById("proofInput").files[0];
+      const idInput = document.getElementById("playerId").value.trim();
+      const finalId = verifiedId || (/^\d{6,14}$/.test(idInput) ? idInput : null);
+
+      if (!finalId) {
+        status.style.color = "#fca5a5";
+        status.textContent = "Primero verifica o escribe un ID válido.";
+        return;
+      }
+      if (!selectedPack) {
+        status.style.color = "#fca5a5";
+        status.textContent = "Selecciona un paquete de diamantes.";
+        return;
+      }
+      if (!file) {
+        status.style.color = "#fca5a5";
+        status.textContent = "Adjunta la captura del comprobante de pago.";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const orders = getOrders();
+        orders.unshift({
+          id: "ORD-" + Date.now().toString().slice(-6),
+          playerId: finalId,
+          diamonds: selectedPack.diamonds,
+          price: selectedPack.price,
+          method: selectedMethod,
+          paymentValue: PAYMENT_INFO[selectedMethod].value,
+          holder: "Juan Valera",
+          proofDataUrl: reader.result,
+          status: "Pendiente",
+          date: new Date().toLocaleString("es-CO")
+        });
+        saveOrders(orders);
+        renderOrders();
+        document.getElementById("proofInput").value = "";
+        status.className = "status ok";
+        status.textContent = "Comprobante enviado. Quedó pendiente de aprobación en el panel.";
+      };
+      reader.readAsDataURL(file);
+    };
+
+    renderPacks();
+    renderPayment();
+    renderOrders();
+  </script>
+</body>
+</html>
