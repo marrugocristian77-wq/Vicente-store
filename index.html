@@ -3,349 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vicente Store — Navidad 🎄</title>
+  <title>Vicente Store — Recargas Free Fire (Edición Navideña)</title>
   <style>
     :root {
-      --bg:#061024; --card:#0c1c3b; --blue:#1d6ff2; --sky:#5ab2ff;
-      --ice:#e6f2ff; --text:#f5f9ff; --ok:#4ade80; --gold:#ffd166;
+      --bg: #070d1b;
+      --panel: #0f1b33;
+      --card: #142444;
+      --accent: #38bdf8;
+      --accent-2: #ef4444;
+      --gold: #fbbf24;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --ok: #22c55e;
+      --border: rgba(255,255,255,0.12);
     }
-    * { box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    * { box-sizing: border-box; }
     body {
-      margin:0; min-height:100vh; color:var(--text); overflow-x:hidden;
-      background:radial-gradient(circle at top,#183f82 0%,var(--bg) 62%);
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132852 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-
-    /* Nieve navideña */
-    .snow { pointer-events:none; position:fixed; inset:0; z-index:2; overflow:hidden; }
-    .flake { position:absolute; top:-14px; color:rgba(255,255,255,.78); animation:fall linear infinite; }
-    @keyframes fall {
-      0% { transform:translateY(-10vh) translateX(0); opacity:0; }
-      15% { opacity:.9; }
-      100% { transform:translateY(108vh) translateX(26px); opacity:0; }
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 90px 120px, #e2e8f0, transparent),
+        radial-gradient(3px 3px at 160px 70px, #fff, transparent);
+      background-size: 200px 200px;
+      animation: snowMove 10s linear infinite;
+      opacity: 0.45;
     }
-
-    /* Animaciones */
-    @keyframes riseIn {
-      from { opacity:0; transform:translateY(16px) scale(.985); }
-      to { opacity:1; transform:translateY(0) scale(1); }
+    @keyframes snowMove {
+      from { background-position: 0 0, 0 0, 0 0; }
+      to { background-position: 0 400px, 40px 600px, -30px 500px; }
     }
-    @keyframes logoFloat {
-      0%,100% { transform:translateY(0) rotate(-1.5deg); box-shadow:0 0 14px rgba(90,178,255,.45); }
-      50% { transform:translateY(-4px) rotate(1.5deg); box-shadow:0 0 24px rgba(255,255,255,.65); }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
     }
-    @keyframes popVerify {
-      0% { transform:scale(.94); box-shadow:0 0 0 0 rgba(74,222,128,.65); }
-      70% { transform:scale(1.02); box-shadow:0 0 22px 4px rgba(74,222,128,.2); }
-      100% { transform:scale(1); box-shadow:0 0 0 0 rgba(74,222,128,0); }
-    }
-    @keyframes pulsePay {
-      0%,100% { box-shadow:0 0 0 0 rgba(90,178,255,.5); }
-      50% { box-shadow:0 0 22px 4px rgba(90,178,255,.25); }
-    }
-
     header {
-      position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:12px;
-      align-items:center; justify-content:space-between; padding:14px 20px;
-      background:rgba(6,16,36,.92); backdrop-filter:blur(8px);
-      border-bottom:1px solid rgba(255,255,255,.16); animation:riseIn .45s ease-out both;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(15, 27, 51, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
     }
-    .brand { display:flex; align-items:center; gap:12px; }
-    .logo-wrap { position:relative; animation:logoFloat 3.2s ease-in-out infinite; border-radius:14px; }
-    .logo-wrap img { width:52px; height:52px; border-radius:14px; object-fit:cover; border:2px solid #fff; display:block; }
-    .logo-cap { position:absolute; top:-10px; right:-8px; font-size:1.05rem; transform:rotate(18deg); }
-    .brand h1 { margin:0; font-size:1.15rem; letter-spacing:.5px; }
-    .brand small { color:var(--sky); font-weight:700; }
-
-    .actions { display:flex; gap:10px; flex-wrap:wrap; }
-    .btn {
-      border:0; border-radius:11px; padding:10px 14px; font-weight:800; cursor:pointer;
-      text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
-      transition:transform .16s ease, filter .16s ease;
+    .logo-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      flex: 0 0 68px;
     }
-    .btn:active { transform:scale(.97); }
-    .btn-wa { background:#fff; color:#061024; }
-    .btn-primary { background:linear-gradient(90deg,var(--blue),var(--sky)); color:#fff; }
-    .btn-copy { background:#16346b; color:#fff; border:1px solid rgba(90,178,255,.45); padding:6px 10px; font-size:.8rem; }
-
-    main { position:relative; z-index:5; max-width:920px; margin:22px auto; padding:0 16px 48px; display:grid; gap:18px; }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      animation: pulseLogo 2.8s ease-in-out infinite;
+    }
+    .hat {
+      position: absolute;
+      top: -12px;
+      right: -6px;
+      font-size: 24px;
+      transform: rotate(18deg);
+    }
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    h1 { margin: 0; font-size: 1.25rem; }
+    .sub { margin: 3px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
     .card {
-      background:linear-gradient(180deg,rgba(18,41,84,.9),rgba(10,22,48,.95));
-      border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:18px;
-      animation:riseIn .5s ease-out both;
+      margin-top: 16px;
+      background: rgba(15, 27, 51, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
     }
-    .xmas-tag {
-      display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
-      background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.26);
-      font-size:.78rem; font-weight:800; color:var(--ice); margin-bottom:8px;
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      color: var(--gold);
     }
-    .grid-pkgs { display:grid; grid-template-columns:repeat(auto-fit,minmax(142px,1fr)); gap:11px; }
-    .pkg {
-      background:#08152e; border:1.5px solid rgba(90,178,255,.28); border-radius:14px;
-      padding:14px 10px; text-align:center; cursor:pointer;
-      transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input, select, button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
-    .pkg:hover { transform:translateY(-4px) scale(1.02); border-color:#fff; }
-    .pkg.active {
-      border-color:#fff; background:linear-gradient(160deg,#1d4fb0,#0e295f);
-      box-shadow:0 0 18px rgba(90,178,255,.45); transform:translateY(-2px);
+    input[type="text"], input[type="file"] {
+      flex: 1 1 220px;
+      padding: 11px 12px;
+      background: var(--bg);
+      color: var(--text);
     }
-    .pkg strong { display:block; font-size:1.15rem; }
-    .pkg span { font-size:.75rem; color:var(--sky); font-weight:700; }
-    .pkg em { display:block; font-style:normal; margin-top:6px; font-weight:900; color:#fff; }
-
-    input, select {
-      width:100%; padding:11px 12px; border-radius:11px;
-      border:1px solid rgba(90,178,255,.38); background:#061024; color:#fff; margin-top:6px;
+    button {
+      padding: 11px 15px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #061021;
+      background: var(--accent);
+      border: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-    .summary-bar {
-      display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
-      background:#08152e; border:1px solid rgba(90,178,255,.35); border-radius:14px; padding:14px;
+    button:active { transform: scale(0.98); }
+    button.secondary {
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .pay-cta { padding:14px 18px; font-size:1rem; animation:pulsePay 2.5s ease-in-out infinite; }
-
-    .pay-panel { display:none; margin-top:14px; border-top:1px solid rgba(255,255,255,.16); padding-top:14px; animation:riseIn .3s ease-out both; }
-    .pay-box { background:#08152e; border:1px solid rgba(90,178,255,.3); border-radius:13px; padding:12px; font-size:.9rem; }
-    .status-box {
-      margin-top:12px; padding:12px; border-radius:12px;
-      background:#08152e; border:1px solid rgba(90,178,255,.35); display:none;
+    .status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      min-height: 20px;
     }
-    .verified-anim { display:block; animation:popVerify .55s ease-out both; border-color:var(--ok); }
-    .ok { color:var(--ok); font-weight:800; }
-    .legal {
-      font-size:.82rem; line-height:1.45; color:#cfe2ff;
-      background:rgba(6,16,36,.72); border:1px solid rgba(255,255,255,.14);
-      border-radius:14px; padding:14px;
+    .ok { color: var(--ok); }
+    .packs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
     }
-    .legal a { color:#fff; font-weight:700; }
-  </style>
-</head>
-<body>
-  <div class="snow" id="snow"></div>
-
-  <header>
-    <div class="brand">
-      <div class="logo-wrap">
-        <span class="logo-cap">🎅</span>
-        <img src="IMG-20261219-WA0158.jpg" alt="Logo Vicente Store" />
-      </div>
-      <div>
-        <h1>VICENTE STORE</h1>
-        <small>❄️ Recargas Navidad • Colombia 🇨🇴</small>
-      </div>
-    </div>
-    <div class="actions">
-      <a class="btn btn-wa" href="https://wa.me/573105715623" target="_blank" rel="noopener">Soporte +57 310 571 5623</a>
-      <a class="btn btn-primary" href="admin.html">Panel Admin</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="card">
-      <span class="xmas-tag">Paso 1 • Verificación de ID</span>
-      <h2 style="margin:0 0 10px">Ingresa y verifica tu ID</h2>
-      <div class="row">
-        <div>
-          <label>ID del jugador</label>
-          <input id="playerId" type="number" placeholder="Ej: 1693383920" />
-        </div>
-        <div style="display:flex;align-items:flex-end;">
-          <button class="btn btn-primary" style="width:100%" onclick="verifyId()">Verificar ID</button>
-        </div>
-      </div>
-      <div id="playerPreview" class="status-box"></div>
-    </section>
-
-    <section class="card">
-      <span class="xmas-tag">Paso 2 • Paquetes con bonus 🎄</span>
-      <h2 style="margin:0 0 12px">Elige tu cantidad</h2>
-      <div class="grid-pkgs" id="pkgs"></div>
-    </section>
-
-    <section class="card">
-      <span class="xmas-tag">Paso 3 • Pagar y enviar comprobante</span>
-      <div class="summary-bar">
-        <div>
-          <div style="font-size:.85rem;color:var(--sky)">Seleccionado</div>
-          <strong id="summaryText">110 💎 • $4.000 COP</strong>
-        </div>
-        <button class="btn btn-primary pay-cta" onclick="openPayPanel()">🎁 Pagar ahora</button>
-      </div>
-
-      <div class="pay-panel" id="payPanel">
-        <div class="row" style="margin-bottom:12px">
-          <div class="pay-box">
-            <strong>Nequi</strong><br />
-            Número: <b>3105715623</b> • Juan Valera<br />
-            <button class="btn btn-copy" style="margin-top:6px" onclick="copyText('3105715623','Nequi')">Copiar Nequi</button>
-          </div>
-          <div class="pay-box">
-            <strong>Daviplata</strong><br />
-            Número: <b>6547793</b> • Juan Valera<br />
-            <button class="btn btn-copy" style="margin-top:6px" onclick="copyText('6547793','Daviplata')">Copiar Daviplata</button>
-          </div>
-        </div>
-
-        <div class="row">
-          <div>
-            <label>Método usado</label>
-            <select id="payMethod">
-              <option value="Nequi">Nequi</option>
-              <option value="Daviplata">Daviplata</option>
-            </select>
-          </div>
-          <div>
-            <label>Sube tu comprobante (imagen)</label>
-            <input id="receiptFile" type="file" accept="image/*" />
-          </div>
-        </div>
-
-        <button class="btn btn-primary" style="width:100%;margin-top:14px;padding:13px" onclick="submitOrder()">
-          Enviar comprobante y esperar confirmación
-        </button>
-      </div>
-
-      <div id="orderMsg" class="status-box"></div>
-    </section>
-
-    <section class="legal">
-      <b>Aviso legal y políticas:</b> Vicente Store es una tienda independiente de recargas digitales; <b>no somos una página oficial ni estamos vinculados, afiliados o patrocinados por Garena ni Free Fire</b>. Verifica tu ID antes de pagar; la liberación final ocurre tras validar el comprobante en el panel. Soporte: <a href="https://wa.me/573105715623" target="_blank" rel="noopener">+57 310 571 5623</a>.
-    </section>
-  </main>
-
-  <script>
-    const ORDERS_KEY = "vicente_store_orders_v1";
-    const PRICES_KEY = "vicente_store_prices_v1";
-    const SAVED_PRICES = JSON.parse(localStorage.getItem(PRICES_KEY) || "{}");
-    const PKGS = [
-      { label: "110",   price: SAVED_PRICES["110"]   || 4000 },
-      { label: "341",   price: SAVED_PRICES["341"]   || 12000 },
-      { label: "572",   price: SAVED_PRICES["572"]   || 18000 },
-      { label: "1.166", price: SAVED_PRICES["1.166"] || 35000 },
-      { label: "2.398", price: SAVED_PRICES["2.398"] || 65000 },
-      { label: "6.160", price: SAVED_PRICES["6.160"] || 145000 }
-    ];
-    let selectedPkg = PKGS[0];
-    let verifiedPlayer = null;
-    let receiptDataUrl = "";
-    let lastOrderId = "";
-
-    function playTone(freq = 880, ms = 180) {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        osc.type = "triangle";
-        osc.frequency.value = freq;
-        osc.connect(ctx.destination);
-        osc.start();
-        setTimeout(() => osc.stop(), ms);
-      } catch (_) {}
+    .pack {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      color: var(--text);
     }
-
-    const snowEl = document.getElementById("snow");
-    for (let i = 0; i < 18; i++) {
-      const f = document.createElement("div");
-      f.className = "flake";
-      f.textContent = "❄";
-      f.style.left = (Math.random() * 100) + "%";
-      f.style.fontSize = (10 + Math.random() * 10) + "px";
-      f.style.animationDuration = (7 + Math.random() * 8) + "s";
-      f.style.animationDelay = (-Math.random() * 10) + "s";
-      snowEl.appendChild(f);
+    .pack.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
     }
-
-    const pkgsEl = document.getElementById("pkgs");
-    function updateSummary() {
-      document.getElementById("summaryText").textContent =
-        `${selectedPkg.label} 💎 • $${Number(selectedPkg.price).toLocaleString("es-CO")} COP`;
+    .pack strong { display: block; font-size: 1rem; }
+    .pack span { color: var(--gold); font-size: 0.92rem; }
+    .pay-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
     }
-    PKGS.forEach((p, i) => {
-      const div = document.createElement("div");
-      div.className = "pkg" + (i === 0 ? " active" : "");
-      div.style.animation = `riseIn ${0.35 + i * 0.05}s ease-out both`;
-      div.innerHTML = `<strong>${p.label} 💎</strong><span>Bonus 🎄</span><em>$${Number(p.price).toLocaleString("es-CO")}</em>`;
-      div.onclick = () => {
-        document.querySelectorAll(".pkg").forEach(x => x.classList.remove("active"));
-        div.classList.add("active");
-        selectedPkg = p;
-        updateSummary();
-        playTone(660, 90);
-      };
-      pkgsEl.appendChild(div);
-    });
-    updateSummary();
-
-    function verifyId() {
-      const id = document.getElementById("playerId").value.trim();
-      if (!id) return alert("Escribe tu ID de Free Fire.");
-      const n = Number(id.slice(-2)) || 12;
-      verifiedPlayer = { id, nick: "Jugador_" + id.slice(-4), level: 40 + (n % 35), likes: 1200 + n * 73 };
-      const box = document.getElementById("playerPreview");
-      box.className = "status-box verified-anim";
-      box.innerHTML = `<span class="ok">✔ ID verificado:</span> <b>${verifiedPlayer.nick}</b> • Nivel <b>${verifiedPlayer.level}</b> • Likes <b>${verifiedPlayer.likes}</b>`;
-      playTone(1046, 190);
+    .pay-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 6px 0;
     }
-
-    function openPayPanel() {
-      const id = document.getElementById("playerId").value.trim();
-      if (!id) return alert("Primero ingresa y verifica tu ID.");
-      if (!verifiedPlayer || verifiedPlayer.id !== id) verifyId();
-      document.getElementById("payPanel").style.display = "block";
-      playTone(784, 120);
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--gold); }
+    .orders { margin-top: 10px; display: grid; gap: 8px; }
+    .order-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-
-    function copyText(val, label) {
-      navigator.clipboard?.writeText(val).catch(() => {});
-      alert(`${label} copiado: ${val}`);
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      background: rgba(251, 191, 36, 0.18);
+      color: var(--gold);
     }
-
-    document.getElementById("receiptFile").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { receiptDataUrl = reader.result; };
-      reader.readAsDataURL(file);
-    });
-
-    function submitOrder() {
-      const id = document.getElementById("playerId").value.trim();
-      if (!id) return alert("Ingresa y verifica tu ID.");
-      if (!receiptDataUrl) return alert("Sube la imagen del comprobante.");
-      if (!verifiedPlayer || verifiedPlayer.id !== id) verifyId();
-
-      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-      const order = {
-        id: "VS-" + Date.now().toString().slice(-6),
-        createdAt: new Date().toLocaleString("es-CO"),
-        player: verifiedPlayer,
-        pkg: selectedPkg,
-        payMethod: document.getElementById("payMethod").value,
-        receipt: receiptDataUrl,
-        status: "Pendiente"
-      };
-      orders.unshift(order);
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
-      lastOrderId = order.id;
-
-      const msg = document.getElementById("orderMsg");
-      msg.className = "status-box verified-anim";
-      msg.innerHTML = `🎄 Pedido <b>${order.id}</b> (${order.pkg.label} 💎) enviado. Estado: <span class="ok">Pendiente de confirmación en el panel</span>.`;
-      playTone(1174, 220);
+    .pill.done {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
     }
-
-    function syncOrderStatus() {
-      if (!lastOrderId) return;
-      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-      const found = orders.find(o => o.id === lastOrderId);
-      if (found && found.status === "Recarga exitosa") {
-        const msg = document.getElementById("orderMsg");
-        msg.className = "status-box verified-anim";
-        msg.innerHTML = `🎁 Pedido <b>${found.id}</b> (${found.pkg.label} 💎): <span class="ok">Recarga exitosa ✔</span>`;
-      }
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
-
-    window.addEventListener("storage", syncOrderStatus);
-    setInterval(syncOrderStatus, 2500);
-  </script>
-</body>
-</html>
+    footer a
