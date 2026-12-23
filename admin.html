@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Vicente Store Navidad</title>
+  <style>
+    :root { --bg:#060f22; --card:#0d1e3e; --blue:#1d6ff2; --sky:#5ab2ff; --text:#f5f9ff; --ok:#16a34a; --wa:#22c55e; }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    body { margin:0; background:radial-gradient(circle at top,#143673 0%,var(--bg) 60%); color:var(--text); min-height:100vh; }
+    @keyframes riseIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    header { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:14px 20px; background:rgba(6,15,34,.94); border-bottom:1px solid rgba(255,255,255,.18); }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand img { width:46px; height:46px; border-radius:11px; object-fit:cover; border:2px solid #fff; }
+    .badge { background:#fff; color:#061024; padding:6px 12px; border-radius:999px; font-weight:900; }
+    .btn { border:0; border-radius:10px; padding:9px 13px; font-weight:800; cursor:pointer; text-decoration:none; color:#fff; background:var(--blue); transition:transform .15s ease; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+    .btn:active { transform:scale(.97); }
+    .btn-ok { background:var(--ok); }
+    .btn-wa { background:#15803d; }
+    .btn-ghost { background:#182e59; }
+    main { max-width:980px; margin:22px auto; padding:0 16px 48px; display:grid; gap:14px; }
+    .card { background:var(--card); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:14px; animation:riseIn .4s ease-out both; }
+    .cfg { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .cfg input { flex:1; min-width:220px; padding:10px; border-radius:10px; border:1px solid rgba(90,178,255,.38); background:#060f22; color:#fff; }
+    .prices-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-top:10px; }
+    .price-item { background:#060f22; border:1px solid rgba(90,178,255,.3); border-radius:11px; padding:10px; }
+    .price-item label { display:block; font-size:.82rem; color:var(--sky); font-weight:700; }
+    .price-item input { width:100%; margin-top:6px; padding:8px; border-radius:8px; border:1px solid rgba(90,178,255,.35); background:#0b1936; color:#fff; }
+    .order { display:grid; grid-template-columns:116px 1fr auto; gap:14px; align-items:center; background:var(--card); border:1px solid rgba(90,178,255,.3); border-radius:16px; padding:14px; animation:riseIn .35s ease-out both; }
+    .order img { width:116px; height:116px; object-fit:cover; border-radius:11px; cursor:pointer; border:1.5px solid #fff; }
+    .tag { display:inline-block; padding:3px 9px; border-radius:8px; font-size:.8rem; font-weight:800; background:#1b4182; color:#e6f2ff; }
+    .tag.done { background:#14532d; color:#86efac; }
+    .legal { font-size:.8rem; color:#cfe2ff; background:rgba(6,15,34,.75); border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:12px; }
+    @media (max-width:650px) { .order { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="IMG-20261219-WA0158.jpg" alt="Logo Vicente Store" />
+      <div>
+        <strong>PANEL ADMIN • VICENTE STORE 🎄</strong><br />
+        <small style="color:var(--sky)">Precios, comprobantes, chat y API</small>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span id="notifBadge" class="badge">0 nuevas</span>
+      <button class="btn btn-ghost" onclick="render()">Actualizar</button>
+      <a class="btn" href="index.html">Ver tienda</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card cfg">
+      <label for="apiEndpoint"><b>API de liberación:</b></label>
+      <input id="apiEndpoint" placeholder="https://tu-backend.com/api/recargar" />
+      <button class="btn btn-ghost" onclick="saveEndpoint()">Guardar API</button>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <b>Editar precios de Colombia (COP)</b>
+        <button class="btn btn-ok" onclick="savePrices()">Guardar precios</button>
+      </div>
+      <div class="prices-grid" id="pricesGrid"></div>
+    </section>
+
+    <div id="ordersList"></div>
+
+    <div class="legal">
+      <b>Nota operativa:</b> Vicente Store es una tienda independiente sin afiliación oficial con Garena ni Free Fire. Verifica el comprobante antes de aprobar.
+    </div>
+  </main>
+
+  <script>
+    const ORDERS_KEY = "vicente_store_orders_v1";
+    const PRICES_KEY = "vicente_store_prices_v1";
+    const ENDPOINT_KEY = "vicente_store_api_endpoint";
+    const DEFAULT_PRICES = { "110":4000, "341":12000, "572":18000, "1.166":35000, "2.398":65000, "6.160":145000 };
+    let lastPending = 0;
+
+    document.getElementById("apiEndpoint").value = localStorage.getItem(ENDPOINT_KEY) || "";
+    function saveEndpoint() {
+      localStorage.setItem(ENDPOINT_KEY, document.getElementById("apiEndpoint").value.trim());
+      alert("Endpoint guardado.");
+    }
+
+    function getPrices() {
+      return { ...DEFAULT_PRICES, ...(JSON.parse(localStorage.getItem(PRICES_KEY) || "{}")) };
+    }
+    function renderPrices() {
+      const prices = getPrices();
+      document.getElementById("pricesGrid").innerHTML = Object.keys(DEFAULT_PRICES).map(k => `
+        <div class="price-item">
+          <label>${k} 💎</label>
+          <input type="number" id="p_${k}" value="${prices[k]}" min="100" step="100" />
+        </div>
+      `).join("");
+    }
+    function savePrices() {
+      const next = {};
+      Object.keys(DEFAULT_PRICES).forEach(k => {
+        const val = Number(document.getElementById("p_" + k).value);
+        next[k] = val > 0 ? val : DEFAULT_PRICES[k];
+      });
+      localStorage.setItem(PRICES_KEY, JSON.stringify(next));
+      alert("Precios actualizados para la tienda.");
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "triangle";
+        osc.frequency.value = 987;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => osc.stop(), 200);
+      } catch (_) {}
+    }
+
+    function getOrders() { return JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); }
+    function setOrders(list) { localStorage.setItem(ORDERS_KEY, JSON.stringify(list)); }
+
+    function chatUrl(o) {
+      const msg = encodeURIComponent(`Hola! Pedido ${o.id} (${o.pkg.label} 💎) ID ${o.player.id} - Vicente Store.`);
+      return `https://wa.me/573105715623?text=${msg}`;
+    }
+
+    function render() {
+      const orders = getOrders();
+      const pending = orders.filter(o => o.status === "Pendiente").length;
+      document.getElementById("notifBadge").textContent = `${pending} nuevas`;
+      if (pending > lastPending) playChime();
+      lastPending = pending;
+
+      const wrap = document.getElementById("ordersList");
+      if (!orders.length) {
+        wrap.innerHTML = `<div class="card">❄️ No hay comprobantes todavía. Envía uno desde <b>index.html</b>.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = orders.map((o, i) => `
+        <div class="order">
+          <img src="${o.receipt}" alt="Comprobante" onclick="window.open(this.src,'_blank')" />
+          <div>
+            <span class="tag ${o.status === "Recarga exitosa" ? "done" : ""}">${o.status}</span>
+            <h3 style="margin:6px 0 4px">${o.id} • ${o.pkg.label} 💎 ($${Number(o.pkg.price).toLocaleString("es-CO")})</h3>
+            <div>ID: <b>${o.player.id}</b> (${o.player.nick}) • Nvl ${o.player.level} • ❤️ ${o.player.likes}</div>
+            <small style="color:#b8d4ff">Pago: ${o.payMethod} • ${o.createdAt}</small>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a class="btn btn-wa" href="${chatUrl(o)}" target="_blank" rel="noopener">Chatear</a>
+            ${o.status === "Pendiente"
+              ? `<button class="btn btn-ok" onclick="approveOrder(${i})">Aceptar y liberar</button>`
+              : `<span style="color:#86efac;font-weight:800;text-align:center">Recarga exitosa</span>`}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function approveOrder(idx) {
+      const orders = getOrders();
+      const o = orders[idx];
+      const endpoint = (localStorage.getItem(ENDPOINT_KEY) || "").trim();
+
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ orderId: o.id, playerId: o.player.id, diamonds: o.pkg.label })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+        } catch (err) {
+          return alert("Error al llamar la API: " + err.message);
+        }
+      }
+
+      orders[idx].status = "Recarga exitosa";
+      setOrders(orders);
+      render();
+    }
+
+    window.addEventListener("storage", render);
+    setInterval(render, 2500);
+    renderPrices();
+    render();
+  </script>
+</body>
+</html>
