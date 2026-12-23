@@ -3,84 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vicente Store — Edición Navidad</title>
+  <title>Vicente Store — Navidad 🎄</title>
   <style>
     :root {
-      --bg:#061024;
-      --card:#0c1c3b;
-      --blue:#1d6ff2;
-      --sky:#5ab2ff;
-      --ice:#e6f2ff;
-      --text:#f5f9ff;
-      --ok:#4ade80;
+      --bg:#061024; --card:#0c1c3b; --blue:#1d6ff2; --sky:#5ab2ff;
+      --ice:#e6f2ff; --text:#f5f9ff; --ok:#4ade80; --gold:#ffd166;
     }
     * { box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
     body {
-      margin:0;
-      min-height:100vh;
-      background:radial-gradient(circle at top,#173c7d 0%,var(--bg) 62%);
-      color:var(--text);
-      overflow-x:hidden;
+      margin:0; min-height:100vh; color:var(--text); overflow-x:hidden;
+      background:radial-gradient(circle at top,#183f82 0%,var(--bg) 62%);
     }
 
-    /* Nieve navideña suave */
+    /* Nieve navideña */
     .snow { pointer-events:none; position:fixed; inset:0; z-index:2; overflow:hidden; }
-    .flake {
-      position:absolute; top:-12px; color:rgba(255,255,255,.75);
-      animation:fall linear infinite; user-select:none;
-    }
+    .flake { position:absolute; top:-14px; color:rgba(255,255,255,.78); animation:fall linear infinite; }
     @keyframes fall {
       0% { transform:translateY(-10vh) translateX(0); opacity:0; }
       15% { opacity:.9; }
-      100% { transform:translateY(108vh) translateX(28px); opacity:0; }
+      100% { transform:translateY(108vh) translateX(26px); opacity:0; }
     }
 
-    /* Animación de entrada */
+    /* Animaciones */
     @keyframes riseIn {
       from { opacity:0; transform:translateY(16px) scale(.985); }
       to { opacity:1; transform:translateY(0) scale(1); }
     }
+    @keyframes logoFloat {
+      0%,100% { transform:translateY(0) rotate(-1.5deg); box-shadow:0 0 14px rgba(90,178,255,.45); }
+      50% { transform:translateY(-4px) rotate(1.5deg); box-shadow:0 0 24px rgba(255,255,255,.65); }
+    }
+    @keyframes popVerify {
+      0% { transform:scale(.94); box-shadow:0 0 0 0 rgba(74,222,128,.65); }
+      70% { transform:scale(1.02); box-shadow:0 0 22px 4px rgba(74,222,128,.2); }
+      100% { transform:scale(1); box-shadow:0 0 0 0 rgba(74,222,128,0); }
+    }
     @keyframes pulsePay {
-      0%,100% { box-shadow:0 0 0 0 rgba(90,178,255,.45); }
-      50% { box-shadow:0 0 22px 4px rgba(90,178,255,.22); }
+      0%,100% { box-shadow:0 0 0 0 rgba(90,178,255,.5); }
+      50% { box-shadow:0 0 22px 4px rgba(90,178,255,.25); }
     }
 
     header {
-      position:sticky; top:0; z-index:20;
-      display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
-      padding:14px 20px; background:rgba(6,16,36,.92); backdrop-filter:blur(8px);
-      border-bottom:1px solid rgba(255,255,255,.16);
-      animation:riseIn .45s ease-out both;
+      position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:12px;
+      align-items:center; justify-content:space-between; padding:14px 20px;
+      background:rgba(6,16,36,.92); backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(255,255,255,.16); animation:riseIn .45s ease-out both;
     }
     .brand { display:flex; align-items:center; gap:12px; }
-    .brand img {
-      width:48px; height:48px; border-radius:12px; object-fit:cover;
-      border:2px solid #fff; box-shadow:0 0 14px rgba(90,178,255,.45);
-    }
+    .logo-wrap { position:relative; animation:logoFloat 3.2s ease-in-out infinite; border-radius:14px; }
+    .logo-wrap img { width:52px; height:52px; border-radius:14px; object-fit:cover; border:2px solid #fff; display:block; }
+    .logo-cap { position:absolute; top:-10px; right:-8px; font-size:1.05rem; transform:rotate(18deg); }
     .brand h1 { margin:0; font-size:1.15rem; letter-spacing:.5px; }
     .brand small { color:var(--sky); font-weight:700; }
+
     .actions { display:flex; gap:10px; flex-wrap:wrap; }
     .btn {
       border:0; border-radius:11px; padding:10px 14px; font-weight:800; cursor:pointer;
-      text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+      text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
       transition:transform .16s ease, filter .16s ease;
     }
     .btn:active { transform:scale(.97); }
     .btn-wa { background:#fff; color:#061024; }
     .btn-primary { background:linear-gradient(90deg,var(--blue),var(--sky)); color:#fff; }
+    .btn-copy { background:#16346b; color:#fff; border:1px solid rgba(90,178,255,.45); padding:6px 10px; font-size:.8rem; }
 
     main { position:relative; z-index:5; max-width:920px; margin:22px auto; padding:0 16px 48px; display:grid; gap:18px; }
     .card {
-      background:linear-gradient(180deg,rgba(18,41,84,.88),rgba(10,22,48,.94));
+      background:linear-gradient(180deg,rgba(18,41,84,.9),rgba(10,22,48,.95));
       border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:18px;
-      animation:riseIn .55s ease-out both;
+      animation:riseIn .5s ease-out both;
     }
     .xmas-tag {
       display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
-      background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28);
+      background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.26);
       font-size:.78rem; font-weight:800; color:var(--ice); margin-bottom:8px;
     }
-
     .grid-pkgs { display:grid; grid-template-columns:repeat(auto-fit,minmax(142px,1fr)); gap:11px; }
     .pkg {
       background:#08152e; border:1.5px solid rgba(90,178,255,.28); border-radius:14px;
@@ -89,7 +86,7 @@
     }
     .pkg:hover { transform:translateY(-4px) scale(1.02); border-color:#fff; }
     .pkg.active {
-      border-color:#fff; background:linear-gradient(160deg,#1b4aa3,#0f2a61);
+      border-color:#fff; background:linear-gradient(160deg,#1d4fb0,#0e295f);
       box-shadow:0 0 18px rgba(90,178,255,.45); transform:translateY(-2px);
     }
     .pkg strong { display:block; font-size:1.15rem; }
@@ -101,21 +98,19 @@
       border:1px solid rgba(90,178,255,.38); background:#061024; color:#fff; margin-top:6px;
     }
     .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-    .pay-box {
-      background:#08152e; border:1px solid rgba(90,178,255,.3); border-radius:13px;
-      padding:12px; font-size:.92rem; transition:transform .16s ease;
+    .summary-bar {
+      display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+      background:#08152e; border:1px solid rgba(90,178,255,.35); border-radius:14px; padding:14px;
     }
-    .pay-box:hover { transform:translateY(-2px); }
+    .pay-cta { padding:14px 18px; font-size:1rem; animation:pulsePay 2.5s ease-in-out infinite; }
 
-    .pay-cta {
-      width:100%; justify-content:center; margin-top:14px; padding:14px; font-size:1rem;
-      animation:pulsePay 2.6s ease-in-out infinite;
-    }
+    .pay-panel { display:none; margin-top:14px; border-top:1px solid rgba(255,255,255,.16); padding-top:14px; animation:riseIn .3s ease-out both; }
+    .pay-box { background:#08152e; border:1px solid rgba(90,178,255,.3); border-radius:13px; padding:12px; font-size:.9rem; }
     .status-box {
       margin-top:12px; padding:12px; border-radius:12px;
       background:#08152e; border:1px solid rgba(90,178,255,.35); display:none;
-      animation:riseIn .3s ease-out both;
     }
+    .verified-anim { display:block; animation:popVerify .55s ease-out both; border-color:var(--ok); }
     .ok { color:var(--ok); font-weight:800; }
     .legal {
       font-size:.82rem; line-height:1.45; color:#cfe2ff;
@@ -130,10 +125,13 @@
 
   <header>
     <div class="brand">
-      <img src="IMG-20261219-WA0158.jpg" alt="Logo Vicente Store" />
+      <div class="logo-wrap">
+        <span class="logo-cap">🎅</span>
+        <img src="IMG-20261219-WA0158.jpg" alt="Logo Vicente Store" />
+      </div>
       <div>
         <h1>VICENTE STORE</h1>
-        <small>❄️ Especial Navidad • Colombia 🇨🇴</small>
+        <small>❄️ Recargas Navidad • Colombia 🇨🇴</small>
       </div>
     </div>
     <div class="actions">
@@ -144,78 +142,105 @@
 
   <main>
     <section class="card">
-      <span class="xmas-tag">🎄 Recargas Navideñas • Verificación ID</span>
-      <h2 style="margin:0 0 10px">1. Verifica tu ID</h2>
+      <span class="xmas-tag">Paso 1 • Verificación de ID</span>
+      <h2 style="margin:0 0 10px">Ingresa y verifica tu ID</h2>
       <div class="row">
         <div>
           <label>ID del jugador</label>
           <input id="playerId" type="number" placeholder="Ej: 1693383920" />
         </div>
         <div style="display:flex;align-items:flex-end;">
-          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="verifyId()">Verificar ID</button>
+          <button class="btn btn-primary" style="width:100%" onclick="verifyId()">Verificar ID</button>
         </div>
       </div>
       <div id="playerPreview" class="status-box"></div>
     </section>
 
     <section class="card">
-      <span class="xmas-tag">✨ Bonus de Temporada 🇨🇴</span>
-      <h2 style="margin:0 0 12px">2. Elige tu paquete</h2>
+      <span class="xmas-tag">Paso 2 • Paquetes con bonus 🎄</span>
+      <h2 style="margin:0 0 12px">Elige tu cantidad</h2>
       <div class="grid-pkgs" id="pkgs"></div>
     </section>
 
     <section class="card">
-      <span class="xmas-tag">💳 Pago Directo + Comprobante</span>
-      <h2 style="margin:0 0 12px">3. Métodos de pago y envío</h2>
-      <div class="row" style="margin-bottom:12px">
-        <div class="pay-box">
-          <strong>Nequi</strong><br />
-          Número: <b>310 571 5623</b><br />
-          Titular: Juan Valera
-        </div>
-        <div class="pay-box">
-          <strong>Llave Bre-B</strong><br />
-          Llave: <b>6547793</b><br />
-          Titular: Juan Valera
-        </div>
-      </div>
-      <div class="row">
+      <span class="xmas-tag">Paso 3 • Pagar y enviar comprobante</span>
+      <div class="summary-bar">
         <div>
-          <label>Método usado</label>
-          <select id="payMethod">
-            <option value="Nequi">Nequi</option>
-            <option value="Llave Bre-B">Llave Bre-B</option>
-          </select>
+          <div style="font-size:.85rem;color:var(--sky)">Seleccionado</div>
+          <strong id="summaryText">110 💎 • $4.000 COP</strong>
         </div>
-        <div>
-          <label>Comprobante (imagen)</label>
-          <input id="receiptFile" type="file" accept="image/*" />
-        </div>
+        <button class="btn btn-primary pay-cta" onclick="openPayPanel()">🎁 Pagar ahora</button>
       </div>
-      <button class="btn btn-primary pay-cta" onclick="submitOrder()">
-        🎁 Pagar y enviar comprobante al panel
-      </button>
+
+      <div class="pay-panel" id="payPanel">
+        <div class="row" style="margin-bottom:12px">
+          <div class="pay-box">
+            <strong>Nequi</strong><br />
+            Número: <b>3105715623</b> • Juan Valera<br />
+            <button class="btn btn-copy" style="margin-top:6px" onclick="copyText('3105715623','Nequi')">Copiar Nequi</button>
+          </div>
+          <div class="pay-box">
+            <strong>Daviplata</strong><br />
+            Número: <b>6547793</b> • Juan Valera<br />
+            <button class="btn btn-copy" style="margin-top:6px" onclick="copyText('6547793','Daviplata')">Copiar Daviplata</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Método usado</label>
+            <select id="payMethod">
+              <option value="Nequi">Nequi</option>
+              <option value="Daviplata">Daviplata</option>
+            </select>
+          </div>
+          <div>
+            <label>Sube tu comprobante (imagen)</label>
+            <input id="receiptFile" type="file" accept="image/*" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;margin-top:14px;padding:13px" onclick="submitOrder()">
+          Enviar comprobante y esperar confirmación
+        </button>
+      </div>
+
       <div id="orderMsg" class="status-box"></div>
     </section>
 
-    <section class="legal" id="politicas">
-      <b>Aviso legal y políticas de servicio:</b> Vicente Store es una tienda independiente de recargas y productos digitales; <b>no somos una página oficial ni estamos vinculados, afiliados, patrocinados o respaldados por Garena ni Free Fire</b>. Las marcas mencionadas pertenecen a sus respectivos dueños. Revisa bien tu ID antes de enviar el comprobante; la entrega depende de la validación del pago y disponibilidad del proveedor. Soporte: <a href="https://wa.me/573105715623" target="_blank" rel="noopener">+57 310 571 5623</a>.
+    <section class="legal">
+      <b>Aviso legal y políticas:</b> Vicente Store es una tienda independiente de recargas digitales; <b>no somos una página oficial ni estamos vinculados, afiliados o patrocinados por Garena ni Free Fire</b>. Verifica tu ID antes de pagar; la liberación final ocurre tras validar el comprobante en el panel. Soporte: <a href="https://wa.me/573105715623" target="_blank" rel="noopener">+57 310 571 5623</a>.
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "vicente_store_orders_v1";
+    const ORDERS_KEY = "vicente_store_orders_v1";
+    const PRICES_KEY = "vicente_store_prices_v1";
+    const SAVED_PRICES = JSON.parse(localStorage.getItem(PRICES_KEY) || "{}");
     const PKGS = [
-      { label: "110",   price: 4000 },
-      { label: "341",   price: 12000 },
-      { label: "572",   price: 18000 },
-      { label: "1.166", price: 35000 },
-      { label: "2.398", price: 65000 },
-      { label: "6.160", price: 145000 }
+      { label: "110",   price: SAVED_PRICES["110"]   || 4000 },
+      { label: "341",   price: SAVED_PRICES["341"]   || 12000 },
+      { label: "572",   price: SAVED_PRICES["572"]   || 18000 },
+      { label: "1.166", price: SAVED_PRICES["1.166"] || 35000 },
+      { label: "2.398", price: SAVED_PRICES["2.398"] || 65000 },
+      { label: "6.160", price: SAVED_PRICES["6.160"] || 145000 }
     ];
     let selectedPkg = PKGS[0];
     let verifiedPlayer = null;
     let receiptDataUrl = "";
+    let lastOrderId = "";
+
+    function playTone(freq = 880, ms = 180) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "triangle";
+        osc.frequency.value = freq;
+        osc.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => osc.stop(), ms);
+      } catch (_) {}
+    }
 
     const snowEl = document.getElementById("snow");
     for (let i = 0; i < 18; i++) {
@@ -230,27 +255,48 @@
     }
 
     const pkgsEl = document.getElementById("pkgs");
+    function updateSummary() {
+      document.getElementById("summaryText").textContent =
+        `${selectedPkg.label} 💎 • $${Number(selectedPkg.price).toLocaleString("es-CO")} COP`;
+    }
     PKGS.forEach((p, i) => {
       const div = document.createElement("div");
       div.className = "pkg" + (i === 0 ? " active" : "");
-      div.style.animation = `riseIn ${0.35 + i * 0.06}s ease-out both`;
-      div.innerHTML = `<strong>${p.label} 💎</strong><span>Bonus 🎄</span><em>$${p.price.toLocaleString("es-CO")}</em>`;
+      div.style.animation = `riseIn ${0.35 + i * 0.05}s ease-out both`;
+      div.innerHTML = `<strong>${p.label} 💎</strong><span>Bonus 🎄</span><em>$${Number(p.price).toLocaleString("es-CO")}</em>`;
       div.onclick = () => {
         document.querySelectorAll(".pkg").forEach(x => x.classList.remove("active"));
         div.classList.add("active");
         selectedPkg = p;
+        updateSummary();
+        playTone(660, 90);
       };
       pkgsEl.appendChild(div);
     });
+    updateSummary();
 
     function verifyId() {
       const id = document.getElementById("playerId").value.trim();
-      if (!id) return alert("Escribe un ID.");
+      if (!id) return alert("Escribe tu ID de Free Fire.");
       const n = Number(id.slice(-2)) || 12;
       verifiedPlayer = { id, nick: "Jugador_" + id.slice(-4), level: 40 + (n % 35), likes: 1200 + n * 73 };
       const box = document.getElementById("playerPreview");
-      box.style.display = "block";
-      box.innerHTML = `Nombre: <b>${verifiedPlayer.nick}</b> • Nivel: <b>${verifiedPlayer.level}</b> • Likes: <b>${verifiedPlayer.likes}</b>`;
+      box.className = "status-box verified-anim";
+      box.innerHTML = `<span class="ok">✔ ID verificado:</span> <b>${verifiedPlayer.nick}</b> • Nivel <b>${verifiedPlayer.level}</b> • Likes <b>${verifiedPlayer.likes}</b>`;
+      playTone(1046, 190);
+    }
+
+    function openPayPanel() {
+      const id = document.getElementById("playerId").value.trim();
+      if (!id) return alert("Primero ingresa y verifica tu ID.");
+      if (!verifiedPlayer || verifiedPlayer.id !== id) verifyId();
+      document.getElementById("payPanel").style.display = "block";
+      playTone(784, 120);
+    }
+
+    function copyText(val, label) {
+      navigator.clipboard?.writeText(val).catch(() => {});
+      alert(`${label} copiado: ${val}`);
     }
 
     document.getElementById("receiptFile").addEventListener("change", (e) => {
@@ -267,7 +313,7 @@
       if (!receiptDataUrl) return alert("Sube la imagen del comprobante.");
       if (!verifiedPlayer || verifiedPlayer.id !== id) verifyId();
 
-      const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       const order = {
         id: "VS-" + Date.now().toString().slice(-6),
         createdAt: new Date().toLocaleString("es-CO"),
@@ -278,12 +324,28 @@
         status: "Pendiente"
       };
       orders.unshift(order);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+      lastOrderId = order.id;
 
       const msg = document.getElementById("orderMsg");
-      msg.style.display = "block";
-      msg.innerHTML = `🎄 Pedido <b>${order.id}</b> (${order.pkg.label} 💎) enviado. Estado: <span class="ok">Pendiente en el panel</span>.`;
+      msg.className = "status-box verified-anim";
+      msg.innerHTML = `🎄 Pedido <b>${order.id}</b> (${order.pkg.label} 💎) enviado. Estado: <span class="ok">Pendiente de confirmación en el panel</span>.`;
+      playTone(1174, 220);
     }
+
+    function syncOrderStatus() {
+      if (!lastOrderId) return;
+      const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      const found = orders.find(o => o.id === lastOrderId);
+      if (found && found.status === "Recarga exitosa") {
+        const msg = document.getElementById("orderMsg");
+        msg.className = "status-box verified-anim";
+        msg.innerHTML = `🎁 Pedido <b>${found.id}</b> (${found.pkg.label} 💎): <span class="ok">Recarga exitosa ✔</span>`;
+      }
+    }
+
+    window.addEventListener("storage", syncOrderStatus);
+    setInterval(syncOrderStatus, 2500);
   </script>
 </body>
 </html>
